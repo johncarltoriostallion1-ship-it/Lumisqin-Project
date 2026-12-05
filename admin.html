@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | Keit's LUMISQIN</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<section class="login" id="login" hidden>
+  <form class="login__card" id="loginForm">
+    <img src="assets/logo.jpg" alt="Keit's LUMISQIN" class="login__logo">
+    <h1>Admin Panel</h1>
+    <p>Sign in to manage orders, products and promos.</p>
+    <label>Email<input type="email" name="email" autocomplete="username" required></label>
+    <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+    <button class="btn btn--pink" type="submit">Sign in</button>
+    <p class="msg" id="loginMsg" role="alert"></p>
+  </form>
+</section>
+
+<!-- SETUP NEEDED -->
+<section class="login" id="setup" hidden>
+  <div class="login__card">
+    <img src="assets/logo.jpg" alt="Keit's LUMISQIN" class="login__logo">
+    <h1>Almost ready</h1>
+    <p>The admin panel isn't connected to the database yet. Paste the Supabase publishable key into <code>js/config.js</code>, then reload this page.</p>
+  </div>
+</section>
+
+<!-- APP -->
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <div class="side__brand"><img src="assets/logo.jpg" alt=""><span>LUMISQIN<small>Admin</small></span></div>
+    <nav class="side__nav">
+      <button class="is-active" data-tab="orders"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>Orders <b class="pill" id="newCount" hidden>0</b></button>
+      <button data-tab="products"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>Products &amp; Prices</button>
+      <button data-tab="promo"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 12.6 12 21.2 2.8 12V3h9.2z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>Promo Settings</button>
+      <button data-tab="contacts"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>Contacts</button>
+    </nav>
+    <div class="side__foot">
+      <a href="index.html" target="_blank" rel="noopener">View website</a>
+      <span id="who"></span>
+      <button class="link" id="logout">Sign out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- ORDERS -->
+    <section class="tab" id="tab-orders">
+      <header class="head">
+        <div><h2>Orders</h2><p>Newest first. Click an order to see details and update its status.</p></div>
+        <button class="btn btn--ghost" id="refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg> Refresh</button>
+      </header>
+      <div class="stats" id="stats"></div>
+      <div class="toolbar">
+        <div class="chips" id="statusChips"></div>
+        <input class="search" id="orderSearch" type="search" placeholder="Search name, phone or order ref…">
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th></tr></thead>
+          <tbody id="orderRows"></tbody>
+        </table>
+        <p class="empty" id="ordersEmpty" hidden>No orders here yet.</p>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="tab" id="tab-products" hidden>
+      <header class="head">
+        <div><h2>Products &amp; Prices</h2><p>Add, edit or remove products. Changes show on the website right away.</p></div>
+        <button class="btn btn--pink" id="addProduct">+ Add product</button>
+      </header>
+      <div class="pgrid" id="productGrid"></div>
+    </section>
+
+    <!-- PROMO -->
+    <section class="tab" id="tab-promo" hidden>
+      <header class="head">
+        <div><h2>Promo Settings</h2><p>Controls the announcement bar at the top of the website and the promo countdown.</p></div>
+      </header>
+      <form class="card promo" id="promoForm">
+        <label>Announcement bar text
+          <input name="announce" maxlength="160" required>
+          <small>Shown at the very top of every page.</small>
+        </label>
+        <label>Promo ends
+          <input name="promo_ends" type="datetime-local" required>
+          <small>Philippine time. The countdown on the homepage counts down to this.</small>
+        </label>
+        <div class="preview"><span>Preview</span><div class="announce" id="annPreview"></div></div>
+        <button class="btn btn--pink" type="submit">Save promo settings</button>
+        <p class="msg" id="promoMsg" role="status"></p>
+      </form>
+    </section>
+
+    <!-- CONTACTS -->
+    <section class="tab" id="tab-contacts" hidden>
+      <header class="head">
+        <div><h2>Contacts</h2><p>Shown on every page — header, footer, order page, chat button and FAQ.</p></div>
+      </header>
+      <form class="card promo" id="contactForm" novalidate>
+        <label>Mobile number
+          <input name="phone" inputmode="tel" placeholder="0998-543-1942" required>
+          <small>Used for the Call and Text buttons.</small>
+        </label>
+        <label>Email
+          <input name="email" type="email" placeholder="lumisqin@gmail.com" required>
+          <small>New orders are emailed here. If you change it, the first order will ask you to confirm the new email.</small>
+        </label>
+        <label>Facebook page link
+          <input name="facebook" type="url" placeholder="https://www.facebook.com/…" required>
+          <small>Copy the link from the address bar of the Facebook page.</small>
+        </label>
+        <label>Messenger link
+          <input name="messenger" type="url" placeholder="https://m.me/…" required>
+          <small>Used by the “Chat with us” button. Format: https://m.me/ + your page name or ID.</small>
+        </label>
+        <div class="testlinks" id="testLinks"></div>
+        <button class="btn btn--pink" type="submit">Save contacts</button>
+        <p class="msg" id="contactMsg" role="status"></p>
+      </form>
+    </section>
+  </main>
+</div>
+
+<!-- ORDER DRAWER -->
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer__bg" data-close></div>
+  <aside class="drawer__panel" id="drawerBody" role="dialog" aria-label="Order details"></aside>
+</div>
+
+<div class="confirm" id="confirm" hidden>
+  <div class="confirm__card" role="alertdialog" aria-labelledby="confirmTitle">
+    <h3 id="confirmTitle">Delete this product?</h3>
+    <p id="confirmText"></p>
+    <div class="confirm__btns"><button class="btn btn--ghost btn--sm" id="confirmNo">Keep it</button><button class="btn btn--danger btn--sm" id="confirmYes">Yes, delete</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/data.js"></script>
+<script src="js/config.js"></script>
+<script src="js/supabase.min.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

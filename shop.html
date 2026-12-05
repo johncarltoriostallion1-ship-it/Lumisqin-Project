@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop Skincare & Wellness | Keit's LUMISQIN Beauty and Wellness</title>
+<meta name="description" content="Shop LUMISQIN Hypoallergenic Cleansing Milk, 10% Niacinamide Serum, Glass Skin Serum, Slimming Coffee and money-saving bundles.">
+<meta name="theme-color" content="#0f4535">
+<meta property="og:title" content="Keit's LUMISQIN Beauty and Wellness">
+<meta property="og:description" content="Look Good • Feel Good • Live Healthy. Skincare and wellness essentials from ₱149.">
+<meta property="og:image" content="assets/bundle-ultimate-glow-slim.jpg">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="shop">
+<main>
+
+<section class="phero"><div class="container">
+  <nav class="crumbs"><a href="index.html">Home</a><span>/</span><span id="crumbCur">Shop All</span></nav>
+  <h1 id="shopTitle">Shop All</h1><p>Gentle skincare and everyday wellness — all at introductory prices until <span data-promo-date="long">January 31, 2027</span>.</p></div></section>
+<section class="section" style="padding-top:50px"><div class="container">
+  <div class="toolbar">
+    <div class="chips">
+      <button class="chipf" data-cat="all">All</button><button class="chipf" data-cat="skincare">Skincare</button>
+      <button class="chipf" data-cat="wellness">Wellness</button><button class="chipf" data-cat="bundle">Bundles &amp; Sets</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px"><span class="count" id="shopCount"></span>
+      <select class="select" id="sortSel" aria-label="Sort products"><option value="featured">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="save">Biggest Savings</option></select></div>
+  </div>
+  <div class="products products--4" id="shopGrid"></div>
+</div></section>
+<!-- SPOTLIGHT -->
+<section class="section section--mint" id="spotlight">
+  <div class="container spotlight">
+    <div class="spotlight__copy reveal">
+      <p class="eyebrow">The Hero Serum</p>
+      <h2 class="section__title">Niacinamide Serum</h2>
+      <p class="spotlight__lead">A lightweight, fast-absorbing serum with 10% niacinamide — one of skincare's most loved ingredients for brighter, smoother, more even-looking skin.</p>
+      <ul class="checklist">
+        <li>Brightens dull-looking skin tone</li>
+        <li>Refines the look of pores</li>
+        <li>Hydrates and helps even out skin texture</li>
+      </ul>
+      <div class="stat-row">
+        <div><strong>10%</strong><span>niacinamide in every drop</span></div>
+        <div><strong>2–3</strong><span>drops is all you need</span></div>
+        <div><strong>AM + PM</strong><span>gentle enough for daily use</span></div>
+      </div>
+      <div class="spotlight__buy">
+        <div class="price price--lg" data-price-of="niacinamide"><strong>₱149</strong><s>₱179</s></div>
+        <button class="btn btn--primary" data-add="niacinamide">Add to Bag</button>
+        <a href="product.html#id=niacinamide" class="link-arrow">View details <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    <a href="product.html#id=niacinamide" class="spotlight__media reveal"><img data-img-of="niacinamide" src="assets/promo-niacinamide.jpg" alt="LUMISQIN Niacinamide Serum"></a>
+  </div>
+</section>
+<!-- WELLNESS -->
+<section class="section section--blush" id="wellness" style="margin-bottom:90px">
+  <div class="container split">
+    <div class="split__media reveal"><img src="assets/coffee-promo.jpg" alt="LUMISQIN Slimming Coffee with stevia"></div>
+    <div class="reveal">
+      <p class="eyebrow">The Wellness Ritual</p>
+      <h2 class="section__title">Your everyday cup, made lighter.</h2>
+      <p style="margin-top:16px;font-size:16px">A premium coffee blend sweetened with stevia, a natural sweetener. Because living healthy should still taste like a treat.</p>
+      <div class="wl__list" id="wlList"></div>
+      <p class="note"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Best enjoyed with a balanced diet and regular exercise.</p>
+    </div>
+  </div>
+</section>
+<section class="container"><div class="newsletter reveal">
+  <div><h2>Not sure where to start?</h2><p>Text us your skin concern and we'll recommend the right LUMISQIN products for you.</p></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a href="sms:09985431942" class="btn btn--light">Text Us</a><a href="tel:+639985431942" class="btn" style="background:var(--emerald);color:#fff">Call 0998-543-1942</a></div>
+</div></section>
+</main>
+<script src="js/data.js"></script>
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/main.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>
