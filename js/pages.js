@@ -159,9 +159,9 @@ LUMI.ready.then(function () {
   const bt = $("#bundleRows");
   if (bt) {
     bt.innerHTML = LUMI.bundles.map(b => `<tr class="${b.id === "ultimate-glow-slim" ? "is-best" : ""}">
-      <td><a class="nm" href="product.html#id=${b.id}">${b.name}</a></td>
-      <td>${b.contains.map(([id, n]) => (n > 1 ? n + "× " : "") + nameOf(id)).join(", ")}</td>
-      <td>${b.best}</td><td class="pr">${peso(b.price)}</td><td class="sv">${peso(b.srp - b.price)}</td>
+      <td data-l="Set"><a class="nm" href="product.html#id=${b.id}">${esc(b.name)}</a></td>
+      <td data-l="What's inside">${b.contains.map(([id, n]) => (n > 1 ? n + "× " : "") + esc(nameOf(id))).join(", ")}</td>
+      <td data-l="Best for">${esc(b.best || b.tags || "—")}</td><td data-l="Price" class="pr">${peso(b.price)}</td><td data-l="You save" class="sv">${b.srp > b.price ? peso(b.srp - b.price) : "—"}</td>
       <td><button class="btn btn--dark btn--sm" data-add="${b.id}">Add</button></td></tr>`).join("");
   }
 

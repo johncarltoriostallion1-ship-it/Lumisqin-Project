@@ -1082,3 +1082,30 @@ section[id]{scroll-margin-top:140px}
 .hb__note{background:rgba(255,255,255,.85);padding:7px 14px;border-radius:99px;color:var(--emerald)}
 @media (max-width:1100px){.hb__copy::before{display:none}.hb__note{background:none;padding:0}}
 .hb__note{white-space:nowrap}
+
+/* ===== Mobile polish (Dec 2026) ===== */
+@media (max-width:900px){
+  .order{display:flex;flex-direction:column;gap:24px}
+  .order .oside{display:contents}
+  .order .oside > .panel{order:-1}
+  .order .oside > .contact-cards{order:2}
+}
+@media (max-width:640px){
+  .table-wrap{overflow:visible;border-radius:0}
+  .btable,.btable tbody{display:block;background:none;box-shadow:none;border-radius:0}
+  .btable thead{display:none}
+  .btable tr{display:grid;grid-template-columns:1fr auto;gap:6px 14px;background:#fff;border-radius:18px;box-shadow:var(--shadow-sm);padding:18px;margin-bottom:12px}
+  .btable tr.is-best{outline:2px solid var(--pink)}
+  .btable tr.is-best td{background:none}
+  .btable td{display:block;padding:0;border:0;font-size:13.5px}
+  .btable td[data-l="Set"]{grid-column:1/-1;font-size:16px}
+  .btable td[data-l="What's inside"],.btable td[data-l="Best for"]{grid-column:1/-1;color:var(--muted)}
+  .btable td[data-l="Best for"]::before{content:"Best for: ";font-weight:700;color:var(--emerald)}
+  .btable td.pr{font-size:18px;align-self:center;margin-top:6px}
+  .btable td.sv{grid-column:1;font-size:12.5px}
+  .btable td.sv::before{content:"You save ";font-weight:600;color:var(--muted)}
+  .btable td:last-child{grid-column:2;grid-row:4/6;align-self:center}
+  .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .swatch{font-size:10.5px;text-align:center}
+  .swatch i{width:52px;height:52px}
+}

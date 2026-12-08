@@ -20,7 +20,7 @@ const LUMI = {
       size: "100 mL", price: 149, srp: 179,
       img: "assets/promo-cleansing.jpg", imgs: ["assets/promo-cleansing.jpg", "assets/cleansing-milk.jpg"],
       tags: "Gently Cleanses · Deep Comfort · Oat Care",
-      desc: "A soft, milky cleanser enriched with oat care and hydration. It lifts away dirt, oil and makeup without stripping your skin, leaving it calm, comfortable and ready for your serums.",
+      desc: "Gently purifies, deeply comforts. This ultra-gentle wash clears away daily impurities to leave skin beautifully soft and smooth.",
       benefits: ["Gently cleanses and removes impurities", "Deep comfort for everyday use", "Oat care + hydration", "Leaves skin healthy-looking, never tight"],
       how: "Massage a small amount onto damp skin in circular motions for 30–60 seconds. Rinse with lukewarm water and pat dry. Use morning and night.",
       good: "Everyday cleansing, dry or sensitive-feeling skin, makeup removal."
@@ -31,7 +31,7 @@ const LUMI = {
       size: "15 mL", price: 149, srp: 179,
       img: "assets/promo-niacinamide.jpg", imgs: ["assets/promo-niacinamide.jpg", "assets/niacinamide.jpg"],
       tags: "Renew · Hydrate · Even Tone · Pore-Refining",
-      desc: "A lightweight serum with 10% niacinamide that helps brighten dull-looking skin, refine the look of pores and even out skin texture while keeping skin hydrated.",
+      desc: "Give dull, uneven-looking skin a fresh glow. Formulated with 10% niacinamide, it helps brighten and even out skin tone while minimizing the appearance of pores for a smoother complexion.",
       benefits: ["Brightens skin tone", "Refines the look of pores", "Deep hydration", "Helps even out skin texture"],
       how: "After cleansing, apply 2–3 drops to face and neck. Pat gently until absorbed. Follow with Glass Skin Serum, and sunscreen in the morning.",
       good: "Dull skin, uneven tone, visible pores, oily T-zone."
@@ -42,20 +42,20 @@ const LUMI = {
       size: "15 mL", price: 229, srp: 249,
       img: "assets/promo-glass.jpg", imgs: ["assets/promo-glass.jpg", "assets/glass-skin.jpg"],
       tags: "Brighten · Hydrate · Glow · Skin Clarity",
-      desc: "Our signature glow serum for that clear, dewy “glass skin” finish. It hydrates deeply, enhances radiance and leaves skin smoother and healthier-looking.",
+      desc: "Reveal your natural, dewy glow. This hydrating serum improves skin smoothness and clarity for a brighter, healthier-looking face.",
       benefits: ["Enhances radiance", "Deep hydration", "Improves skin clarity", "Smoother, healthier-looking skin"],
       how: "After cleansing (and Niacinamide Serum, if layering), pump a small amount and press gently into skin. Use morning and night.",
       good: "Dehydrated skin, lack of glow, that dewy finish before events."
     },
     {
-      id: "slimming-coffee", specs: [["210 g","Pouch"],["Stevia","Sweetener"],["Hot","Serve"],["Daily","Ritual"]], cat: "wellness", badge: "With Stevia",
+      id: "slimming-coffee", specs: [["210 g","Pouch"],["10 × 21 g","Sachets"],["Stevia","Sweetener"],["30 min","Before meal"]], cat: "wellness", badge: "With Stevia",
       name: "Slimming Coffee", short: "Slimming Coffee",
-      size: "210 g", price: 269, srp: 299,
+      size: "210 g (21 g × 10 sachets)", price: 269, srp: 299,
       img: "assets/coffee-promo.jpg", imgs: ["assets/coffee-promo.jpg", "assets/slimming-coffee.jpg", "assets/coffee-ad.jpg"],
       tags: "Coffee Blend · With Stevia · Body Wellness",
-      desc: "Your everyday coffee ritual, made lighter. A premium coffee blend sweetened with stevia, a natural sweetener — a delicious way to support your body-wellness routine.",
-      benefits: ["Body wellness support", "Sweetened with stevia (natural sweetener)", "Premium coffee blend", "Easy to prepare, anytime"],
-      how: "Mix one serving with a cup of hot water. Stir well and enjoy. Best paired with a balanced diet and regular exercise.",
+      desc: "Savor a rich, aromatic coffee blend naturally sweetened with stevia. Each pouch comes with 10 individual sachets for an easy, perfect morning cup.",
+      benefits: ["Body wellness support", "Sweetened with stevia (natural sweetener)", "Premium coffee blend", "10 individual sachets per pouch"],
+      how: "Mix one sachet with a cup of hot water and stir well. Best enjoyed 30 minutes before your first meal. Stay well-hydrated throughout the day.",
       good: "Coffee lovers who want a lighter, stevia-sweetened daily cup.",
       note: "Not intended to diagnose, treat, cure or prevent any disease. Consult your doctor if pregnant, nursing, or with a medical condition."
     }
