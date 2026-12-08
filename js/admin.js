@@ -48,6 +48,43 @@
   });
   $("#logout").onclick = async () => { await sb.auth.signOut(); showLogin(); };
 
+  /* ---------------- Change password ---------------- */
+  $("#changePw").onclick = () => {
+    $("#drawerBody").innerHTML = `
+      <div class="dh"><div><small>Account</small><h3>Change password</h3></div><button class="x" data-close aria-label="Close">×</button></div>
+      <form id="pwForm" class="pform" novalidate>
+        <p class="hint" style="margin:0 0 14px">Use at least 8 characters. Mixing letters, numbers and a symbol makes it stronger.</p>
+        <div class="dsec">
+          <label>Current password<input name="current" type="password" autocomplete="current-password" required></label>
+          <label>New password<input name="pw" type="password" autocomplete="new-password" minlength="8" required></label>
+          <label>Type the new password again<input name="pw2" type="password" autocomplete="new-password" minlength="8" required></label>
+          <label class="check"><input type="checkbox" id="pwShow"> Show passwords</label>
+        </div>
+        <div class="pform__foot"><span class="grow"></span><button type="button" class="btn btn--ghost btn--sm" data-close>Cancel</button><button class="btn btn--pink btn--sm" type="submit">Save new password</button></div>
+        <p class="msg" id="pwMsg" role="status"></p>
+      </form>`;
+    $("#drawer").hidden = false;
+    const f = $("#pwForm"), msg = $("#pwMsg");
+    $("#pwShow").onchange = e => $$("input[type=password], input[data-pw]", f).forEach(i => { i.dataset.pw = 1; i.type = e.target.checked ? "text" : "password"; });
+    f.onsubmit = async e => {
+      e.preventDefault(); msg.textContent = "";
+      const cur = f.current.value, pw = f.pw.value, pw2 = f.pw2.value;
+      if (!cur) return msg.textContent = "Please enter your current password.";
+      if (pw.length < 8) return msg.textContent = "The new password needs at least 8 characters.";
+      if (pw !== pw2) return msg.textContent = "The new passwords don't match.";
+      if (pw === cur) return msg.textContent = "The new password is the same as the current one.";
+      const btn = $("button[type=submit]", f); btn.disabled = true; btn.textContent = "Saving…";
+      const { data: s } = await sb.auth.getSession();
+      const email = s && s.session && s.session.user.email;
+      const { error: e1 } = await sb.auth.signInWithPassword({ email, password: cur });
+      if (e1) { btn.disabled = false; btn.textContent = "Save new password"; return msg.textContent = "Your current password is wrong."; }
+      const { error } = await sb.auth.updateUser({ password: pw });
+      btn.disabled = false; btn.textContent = "Save new password";
+      if (error) return msg.textContent = "Couldn't change the password. " + error.message;
+      $("#drawer").hidden = true; toast("Password changed. Use the new one next time you sign in.");
+    };
+  };
+
   /* ---------------- Tabs ---------------- */
   $$(".side__nav button").forEach(b => b.onclick = () => {
     $$(".side__nav button").forEach(x => x.classList.toggle("is-active", x === b));
