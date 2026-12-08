@@ -37,17 +37,14 @@
     <p class="eyebrow">Share your experience</p>
     <h2 class="section__title">How's your glow going?</h2>
     <p class="section__lead">We read every review. Once we check it, it will appear on this page.</p>
-    <ul class="rv-points"><li>Takes less than a minute</li><li>Your mobile number and address are never shown</li><li>Only your first name and city appear</li></ul>
+    <ul class="rv-points"><li>Takes less than a minute</li><li>Your mobile number and address are never shown</li><li>Only your first name appears</li></ul>
   </div>
   <form class="panel rv-form reveal" id="reviewForm" novalidate>
     <div class="field"><label>Your rating *</label>
       <div class="stars-in" id="starsIn" role="radiogroup" aria-label="Rating">
         <button type="button" data-v="1" aria-label="1 star">★</button><button type="button" data-v="2" aria-label="2 stars">★</button><button type="button" data-v="3" aria-label="3 stars">★</button><button type="button" data-v="4" aria-label="4 stars">★</button><button type="button" data-v="5" aria-label="5 stars">★</button>
       </div><input type="hidden" name="rating" value="5"></div>
-    <div class="rv-form__row">
-      <div class="field"><label for="rvName">First name *</label><input id="rvName" name="name" maxlength="40" placeholder="e.g. Ana" autocomplete="given-name"></div>
-      <div class="field"><label for="rvPlace">City <small>(optional)</small></label><input id="rvPlace" name="place" maxlength="40" placeholder="e.g. Calamba"></div>
-    </div>
+    <div class="field"><label for="rvName">First name *</label><input id="rvName" name="name" maxlength="40" placeholder="e.g. Ana" autocomplete="given-name"></div>
     <div class="field"><label for="rvProduct">Product</label><select id="rvProduct" name="product"><option value="">General / my LUMISQIN experience</option></select></div>
     <div class="field"><label for="rvMsg">Your review *</label><textarea id="rvMsg" name="message" maxlength="600" placeholder="What did you love? How did your skin feel?"></textarea><small class="rv-count"><span id="rvCount">0</span>/600</small></div>
     <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">

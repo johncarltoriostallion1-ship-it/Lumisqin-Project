@@ -350,17 +350,19 @@
           <span class="tag tag--${r.status}">${(RV.find(x => x[0] === r.status) || [, r.status])[1]}</span>
           ${r.featured ? `<span class="tag tag--feat">Pinned</span>` : ""}</div>
         <p class="rvrow__msg">${esc(r.message)}</p>
-        <p class="rvrow__meta"><b>${esc(r.name)}</b>${r.place ? " · " + esc(r.place) : ""}${p ? " · " + esc(p.name) : ""} · ${date}${r.source === "admin" ? " · added by admin" : ""}</p>
+        <p class="rvrow__meta"><b>${esc(r.name)}</b>${p ? " · " + esc(p.name) : ""} · ${date}${r.source === "admin" ? " · added by admin" : ""}</p>
         <div class="rvrow__btns">
           ${r.status !== "approved" ? `<button class="btn btn--pink btn--sm" data-act="approved">Approve &amp; show</button>` : `<button class="btn btn--ghost btn--sm" data-act="hidden">Hide</button>`}
           ${r.status === "approved" ? `<button class="btn btn--ghost btn--sm" data-act="pin">${r.featured ? "Unpin" : "Pin to top"}</button>` : ""}
           ${r.status === "pending" ? `<button class="btn btn--ghost btn--sm" data-act="hidden">Don't show</button>` : ""}
+          <button class="btn btn--ghost btn--sm" data-act="edit">Edit</button>
           <button class="link danger" data-act="delete">Delete</button>
         </div></div>`;
     }).join("");
     $$("#rvList [data-act]").forEach(b => b.onclick = () => {
       const r = reviews.find(x => x.id === b.closest(".rvrow").dataset.id), act = b.dataset.act;
       if (act === "delete") return confirmReviewDelete(r);
+      if (act === "edit") return openReviewForm(r);
       const patch = act === "pin" ? { featured: !r.featured } : { status: act, featured: act === "approved" ? r.featured : false };
       updateReview(r, patch, act === "approved" ? "Approved — now on the website" : act === "pin" ? (r.featured ? "Unpinned" : "Pinned to top") : "Hidden from the website");
     });
@@ -381,36 +383,42 @@
       reviews = reviews.filter(x => x.id !== r.id); renderReviews(); toast("Review deleted");
     };
   }
-  $("#addReview").onclick = () => {
-    const opts = LUMI.everything ? LUMI.everything : LUMI.all;
+  function openReviewForm(r) {
+    const isNew = !r; r = r || { name: "", place: "", rating: 5, product_id: "", message: "", status: "approved" };
+    const opts = LUMI.everything || LUMI.all || [];
     $("#drawerBody").innerHTML = `
-      <div class="dh"><div><small>Reviews</small><h3>Add a customer review</h3></div><button class="x" data-close aria-label="Close">×</button></div>
+      <div class="dh"><div><small>Reviews</small><h3>${isNew ? "Add a customer review" : "Edit review"}</h3></div><button class="x" data-close aria-label="Close">×</button></div>
       <form id="rvForm" class="pform" novalidate>
-        <p class="hint" style="margin:0 0 14px">Use this for real feedback you received on Facebook, Messenger or text. Only add reviews from real customers, with their permission.</p>
+        <p class="hint" style="margin:0 0 14px">${isNew ? "Use this for real feedback you received on Facebook, Messenger or text." : "Fix the name, product or wording."} Use the customer's real first name, with their permission.</p>
         <div class="dsec grid2">
-          <label>Customer first name<input name="name" maxlength="40" required></label>
-          <label>City <small>(optional)</small><input name="place" maxlength="40"></label>
-          <label>Rating<select name="rating">${[5, 4, 3, 2, 1].map(n => `<option value="${n}">${stars(n)} (${n})</option>`).join("")}</select></label>
-          <label>Product<select name="product_id"><option value="">General</option>${(opts || []).map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select></label>
-          <label class="full">Their review<textarea name="message" rows="5" maxlength="600" required></textarea></label>
-          <label class="full check"><input type="checkbox" name="show" checked> Show on the website right away</label>
+          <label class="full">Customer name<input name="name" maxlength="40" value="${esc(r.name)}" placeholder="e.g. Joy or Joy R." required></label>
+          <label>Rating<select name="rating">${[5, 4, 3, 2, 1].map(n => `<option value="${n}" ${+r.rating === n ? "selected" : ""}>${stars(n)} (${n})</option>`).join("")}</select></label>
+          <label>Product<select name="product_id"><option value="">General</option>${opts.map(p => `<option value="${p.id}" ${r.product_id === p.id ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select></label>
+          <label class="full">Review<textarea name="message" rows="5" maxlength="600" required>${esc(r.message)}</textarea></label>
+          ${isNew ? `<label class="full check"><input type="checkbox" name="show" checked> Show on the website right away</label>` : ""}
         </div>
-        <div class="pform__foot"><span class="grow"></span><button type="button" class="btn btn--ghost btn--sm" data-close>Cancel</button><button class="btn btn--pink btn--sm" type="submit">Add review</button></div>
+        <div class="pform__foot"><span class="grow"></span><button type="button" class="btn btn--ghost btn--sm" data-close>Cancel</button><button class="btn btn--pink btn--sm" type="submit">${isNew ? "Add review" : "Save changes"}</button></div>
         <p class="msg" id="rvFormMsg" role="status"></p>
       </form>`;
     $("#drawer").hidden = false;
     $("#rvForm").onsubmit = async e => {
       e.preventDefault();
       const f = e.target, name = f.name.value.trim(), message = f.message.value.trim();
-      if (!name) return $("#rvFormMsg").textContent = "Please add the customer's first name.";
+      if (!name) return $("#rvFormMsg").textContent = "Please add the customer's name.";
       if (message.length < 10) return $("#rvFormMsg").textContent = "The review needs at least 10 characters.";
+      const row = { name, rating: +f.rating.value, product_id: f.product_id.value || null, message };
       const btn = $("button[type=submit]", f); btn.disabled = true;
-      const { error } = await sb.from("reviews").insert({ name, place: f.place.value.trim(), rating: +f.rating.value, product_id: f.product_id.value || null, message, status: f.show.checked ? "approved" : "pending", source: "admin" });
+      const { error } = isNew
+        ? await sb.from("reviews").insert(Object.assign(row, { status: f.show.checked ? "approved" : "pending", source: "admin" }))
+        : await sb.from("reviews").update(row).eq("id", r.id);
       btn.disabled = false;
       if (error) return $("#rvFormMsg").textContent = "Couldn't save. " + error.message;
-      $("#drawer").hidden = true; toast("Review added"); rvFilter = f.show.checked ? "approved" : "pending"; loadReviews();
+      $("#drawer").hidden = true; toast(isNew ? "Review added" : "Review saved — updated on the website");
+      if (isNew) rvFilter = f.show.checked ? "approved" : "pending";
+      loadReviews();
     };
-  };
+  }
+  $("#addReview").onclick = () => openReviewForm();
 
   /* ---------------- Promo ---------------- */
   const pf = $("#promoForm");

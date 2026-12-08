@@ -275,7 +275,7 @@ LUMI.ready.then(function () {
       <div class="rv-card__stars" aria-label="${r.rating} out of 5 stars">${starsTxt(r.rating)}</div>
       <p class="rv-card__msg">“${esc(r.message)}”</p>
       <footer class="rv-card__foot"><span class="rv-card__av">${esc((r.name || "?").trim().charAt(0).toUpperCase())}</span>
-        <span><strong>${esc(r.name)}</strong><small>${[r.place, rvDate(r.created_at)].filter(Boolean).map(esc).join(" · ")}</small></span>
+        <span><strong>${esc(r.name)}</strong><small>${esc(rvDate(r.created_at))}</small></span>
         ${p ? `<a class="rv-card__prod" href="product.html#id=${p.id}">${esc(p.short || p.name)}</a>` : ""}</footer>
     </article>`;
   };
@@ -320,7 +320,7 @@ LUMI.ready.then(function () {
       if (!name) { rf.name.closest(".field").classList.add("is-bad"); rf.name.focus(); out.textContent = "Please add your first name."; return; }
       if (message.length < 10) { rf.message.closest(".field").classList.add("is-bad"); rf.message.focus(); out.textContent = "Please write at least a short sentence (10 characters)."; return; }
       btn.disabled = true; btn.textContent = "Sending…"; out.textContent = "";
-      const ok = await LUMI.saveReview({ name, place: rf.place.value.trim(), product_id: sel.value || null, rating: +rf.rating.value, message });
+      const ok = await LUMI.saveReview({ name, product_id: sel.value || null, rating: +rf.rating.value, message });
       btn.disabled = false; btn.textContent = "Submit review";
       if (!ok) { out.textContent = "Sorry, we couldn't send your review. Please try again or message us on Facebook."; return; }
       rf.reset(); setStars(5); $("#rvCount").textContent = "0";

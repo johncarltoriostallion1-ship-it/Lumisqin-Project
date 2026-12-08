@@ -18,7 +18,7 @@ const LUMI = {
       id: "cleansing-milk", specs: [["100 mL","Size"],["Oat","Care"],["AM + PM","Use"],["Milk","Texture"]], cat: "skincare", badge: "Gentle",
       name: "Hypoallergenic Cleansing Milk", short: "Cleansing Milk",
       size: "100 mL", price: 149, srp: 179,
-      img: "assets/promo-cleansing.jpg", imgs: ["assets/promo-cleansing.jpg", "assets/cleansing-milk.jpg"],
+      img: "assets/cleansing-bestseller.jpg", imgs: ["assets/cleansing-bestseller.jpg", "assets/promo-cleansing.jpg", "assets/cleansing-milk.jpg"],
       tags: "Gently Cleanses · Deep Comfort · Oat Care",
       desc: "Gently purifies, deeply comforts. This ultra-gentle wash clears away daily impurities to leave skin beautifully soft and smooth.",
       benefits: ["Gently cleanses and removes impurities", "Deep comfort for everyday use", "Oat care + hydration", "Leaves skin healthy-looking, never tight"],
