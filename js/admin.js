@@ -33,7 +33,7 @@
     }
     $("#who").textContent = data.session.user.email;
     $("#login").hidden = true; $("#app").hidden = false;
-    loadOrders(); loadProducts(); loadPromo(); loadContacts();
+    loadOrders(); loadProducts(); loadReviews(); loadPromo(); loadContacts();
   }
   function showLogin(msg) { $("#app").hidden = true; $("#login").hidden = false; $("#loginMsg").textContent = msg || ""; }
 
@@ -308,6 +308,7 @@
 
   function confirmDelete(p) {
     const inSets = plist.filter(b => b.cat === "bundle" && (b.contains || []).some(c => c.id === p.id)).map(b => b.name);
+    $("#confirmTitle").textContent = "Delete this product?";
     $("#confirmText").innerHTML = `<b>${esc(p.name)}</b> will be removed from the website. This can't be undone.` +
       (inSets.length ? `<br><br>It's also inside: ${inSets.map(esc).join(", ")}. Those sets will no longer include it.` : "") +
       `<br><br>Tip: if you only want to hide it for now, use the “Shown / Hidden” switch instead.`;
@@ -323,6 +324,93 @@
     };
   }
   $("#confirmNo").onclick = () => $("#confirm").hidden = true;
+
+  /* ---------------- Reviews ---------------- */
+  let reviews = [], rvFilter = "pending";
+  const RV = [["pending", "Waiting"], ["approved", "Shown"], ["hidden", "Hidden"]];
+  const stars = n => "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n);
+  async function loadReviews() {
+    const { data, error } = await sb.from("reviews").select("*").order("created_at", { ascending: false }).limit(500);
+    if (error) { $("#rvList").innerHTML = ""; $("#rvEmpty").hidden = false; $("#rvEmpty").textContent = "Reviews aren't set up yet."; return; }
+    reviews = data || []; renderReviews();
+  }
+  function renderReviews() {
+    const count = k => reviews.filter(r => r.status === k).length;
+    const nP = count("pending"); $("#rvPending").hidden = !nP; $("#rvPending").textContent = nP;
+    $("#rvChips").innerHTML = [...RV.map(([k, l]) => [k, l, count(k)]), ["all", "All", reviews.length]]
+      .map(([k, l, n]) => `<button class="chip ${rvFilter === k ? "is-active" : ""}" data-f="${k}">${l} <i>${n}</i></button>`).join("");
+    $$("#rvChips .chip").forEach(c => c.onclick = () => { rvFilter = c.dataset.f; renderReviews(); });
+    const list = reviews.filter(r => rvFilter === "all" || r.status === rvFilter);
+    $("#rvEmpty").hidden = !!list.length; $("#rvEmpty").textContent = rvFilter === "pending" ? "No reviews waiting for approval." : "No reviews here yet.";
+    $("#rvList").innerHTML = list.map(r => {
+      const p = r.product_id && LUMI.find(r.product_id);
+      const date = new Date(r.created_at).toLocaleString("en-PH", { timeZone: "Asia/Manila", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
+      return `<div class="rvrow is-${r.status}" data-id="${r.id}">
+        <div class="rvrow__top"><span class="rvrow__stars">${stars(r.rating)}</span>
+          <span class="tag tag--${r.status}">${(RV.find(x => x[0] === r.status) || [, r.status])[1]}</span>
+          ${r.featured ? `<span class="tag tag--feat">Pinned</span>` : ""}</div>
+        <p class="rvrow__msg">${esc(r.message)}</p>
+        <p class="rvrow__meta"><b>${esc(r.name)}</b>${r.place ? " · " + esc(r.place) : ""}${p ? " · " + esc(p.name) : ""} · ${date}${r.source === "admin" ? " · added by admin" : ""}</p>
+        <div class="rvrow__btns">
+          ${r.status !== "approved" ? `<button class="btn btn--pink btn--sm" data-act="approved">Approve &amp; show</button>` : `<button class="btn btn--ghost btn--sm" data-act="hidden">Hide</button>`}
+          ${r.status === "approved" ? `<button class="btn btn--ghost btn--sm" data-act="pin">${r.featured ? "Unpin" : "Pin to top"}</button>` : ""}
+          ${r.status === "pending" ? `<button class="btn btn--ghost btn--sm" data-act="hidden">Don't show</button>` : ""}
+          <button class="link danger" data-act="delete">Delete</button>
+        </div></div>`;
+    }).join("");
+    $$("#rvList [data-act]").forEach(b => b.onclick = () => {
+      const r = reviews.find(x => x.id === b.closest(".rvrow").dataset.id), act = b.dataset.act;
+      if (act === "delete") return confirmReviewDelete(r);
+      const patch = act === "pin" ? { featured: !r.featured } : { status: act, featured: act === "approved" ? r.featured : false };
+      updateReview(r, patch, act === "approved" ? "Approved — now on the website" : act === "pin" ? (r.featured ? "Unpinned" : "Pinned to top") : "Hidden from the website");
+    });
+  }
+  async function updateReview(r, patch, msg) {
+    const { error } = await sb.from("reviews").update(patch).eq("id", r.id);
+    if (error) return toast("Couldn't update the review.", true);
+    Object.assign(r, patch); renderReviews(); toast(msg);
+  }
+  function confirmReviewDelete(r) {
+    $("#confirmTitle").textContent = "Delete this review?";
+    $("#confirmText").innerHTML = `The review from <b>${esc(r.name)}</b> will be deleted for good. If you only want to remove it from the website, use “Hide” instead.`;
+    $("#confirm").hidden = false;
+    $("#confirmYes").onclick = async () => {
+      const { error } = await sb.from("reviews").delete().eq("id", r.id);
+      $("#confirm").hidden = true; $("#confirmTitle").textContent = "Delete this product?";
+      if (error) return toast("Couldn't delete.", true);
+      reviews = reviews.filter(x => x.id !== r.id); renderReviews(); toast("Review deleted");
+    };
+  }
+  $("#addReview").onclick = () => {
+    const opts = LUMI.everything ? LUMI.everything : LUMI.all;
+    $("#drawerBody").innerHTML = `
+      <div class="dh"><div><small>Reviews</small><h3>Add a customer review</h3></div><button class="x" data-close aria-label="Close">×</button></div>
+      <form id="rvForm" class="pform" novalidate>
+        <p class="hint" style="margin:0 0 14px">Use this for real feedback you received on Facebook, Messenger or text. Only add reviews from real customers, with their permission.</p>
+        <div class="dsec grid2">
+          <label>Customer first name<input name="name" maxlength="40" required></label>
+          <label>City <small>(optional)</small><input name="place" maxlength="40"></label>
+          <label>Rating<select name="rating">${[5, 4, 3, 2, 1].map(n => `<option value="${n}">${stars(n)} (${n})</option>`).join("")}</select></label>
+          <label>Product<select name="product_id"><option value="">General</option>${(opts || []).map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select></label>
+          <label class="full">Their review<textarea name="message" rows="5" maxlength="600" required></textarea></label>
+          <label class="full check"><input type="checkbox" name="show" checked> Show on the website right away</label>
+        </div>
+        <div class="pform__foot"><span class="grow"></span><button type="button" class="btn btn--ghost btn--sm" data-close>Cancel</button><button class="btn btn--pink btn--sm" type="submit">Add review</button></div>
+        <p class="msg" id="rvFormMsg" role="status"></p>
+      </form>`;
+    $("#drawer").hidden = false;
+    $("#rvForm").onsubmit = async e => {
+      e.preventDefault();
+      const f = e.target, name = f.name.value.trim(), message = f.message.value.trim();
+      if (!name) return $("#rvFormMsg").textContent = "Please add the customer's first name.";
+      if (message.length < 10) return $("#rvFormMsg").textContent = "The review needs at least 10 characters.";
+      const btn = $("button[type=submit]", f); btn.disabled = true;
+      const { error } = await sb.from("reviews").insert({ name, place: f.place.value.trim(), rating: +f.rating.value, product_id: f.product_id.value || null, message, status: f.show.checked ? "approved" : "pending", source: "admin" });
+      btn.disabled = false;
+      if (error) return $("#rvFormMsg").textContent = "Couldn't save. " + error.message;
+      $("#drawer").hidden = true; toast("Review added"); rvFilter = f.show.checked ? "approved" : "pending"; loadReviews();
+    };
+  };
 
   /* ---------------- Promo ---------------- */
   const pf = $("#promoForm");

@@ -216,3 +216,21 @@ svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-l
 
 #productGrid{display:block}
 .pgroup{max-width:980px}
+
+/* Reviews */
+.rvlist{display:grid;gap:12px}
+.rvrow{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.rvrow.is-pending{border-color:#f5bcd0;box-shadow:0 6px 18px rgba(226,69,124,.08)}
+.rvrow.is-hidden{opacity:.65}
+.rvrow__top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.rvrow__stars{color:#e2a13a;letter-spacing:2px;font-size:15px;margin-right:4px}
+.rvrow .tag{margin:0;font-size:10px;padding:4px 9px;border-radius:99px;background:#f3f5f4;color:var(--emerald)}
+.rvrow .tag--pending{background:#fde8ef;color:var(--pink)}
+.rvrow .tag--approved{background:#e3f5ec;color:#167a52}
+.rvrow .tag--feat{background:#fff4dc;color:#a06c0b}
+.rvrow__msg{font-size:14.5px;line-height:1.6;color:var(--ink);white-space:pre-line}
+.rvrow__meta{margin-top:8px;font-size:12.5px;color:var(--muted)}
+.rvrow__meta b{color:var(--emerald)}
+.rvrow__btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.rvrow__btns .danger{margin-left:auto;color:#c0392b;font-size:12.5px}
+.pform label.check{display:flex;align-items:center;gap:10px;font-weight:600}

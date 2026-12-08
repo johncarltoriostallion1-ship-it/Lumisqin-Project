@@ -266,6 +266,68 @@ LUMI.ready.then(function () {
   // hide homepage/feature blocks that point to a product that was deleted or hidden
   $$('a.concern[href*="product.html#id="]').forEach(a => { if (!vis(new URLSearchParams(new URL(a.href).hash.slice(1)).get("id"))) a.remove(); });
   $$('[data-add]').forEach(b => { if (!vis(b.dataset.add) && !b.closest("#quickAdd")) { const sec = b.closest("#ritual,#offer"); if (sec) sec.remove(); else b.remove(); } });
+  /* ---------- Reviews ---------- */
+  const starsTxt = n => "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n);
+  const rvDate = d => new Date(d).toLocaleDateString("en-US", { timeZone: "Asia/Manila", month: "short", year: "numeric" });
+  const rvCard = r => {
+    const p = r.product_id && LUMI.find(r.product_id);
+    return `<article class="rv-card reveal${r.featured ? " is-featured" : ""}">
+      <div class="rv-card__stars" aria-label="${r.rating} out of 5 stars">${starsTxt(r.rating)}</div>
+      <p class="rv-card__msg">“${esc(r.message)}”</p>
+      <footer class="rv-card__foot"><span class="rv-card__av">${esc((r.name || "?").trim().charAt(0).toUpperCase())}</span>
+        <span><strong>${esc(r.name)}</strong><small>${[r.place, rvDate(r.created_at)].filter(Boolean).map(esc).join(" · ")}</small></span>
+        ${p ? `<a class="rv-card__prod" href="product.html#id=${p.id}">${esc(p.short || p.name)}</a>` : ""}</footer>
+    </article>`;
+  };
+  const homeRv = $("#homeReviews"), rvGrid = $("#rvGrid");
+  if (homeRv || rvGrid) LUMI.getReviews().then(list => {
+    if (homeRv && list.length) {
+      homeRv.innerHTML = list.slice(0, 3).map(rvCard).join("");
+      $("#reviews").hidden = false; if (window.LUMI_reveal) LUMI_reveal();
+    }
+    if (!rvGrid) return;
+    const sum = $("#rvSummary"), filt = $("#rvFilters");
+    if (!list.length) { $("#rvEmpty").hidden = false; if (window.LUMI_reveal) LUMI_reveal(); return; }
+    const avg = list.reduce((a, r) => a + r.rating, 0) / list.length;
+    const bars = [5, 4, 3, 2, 1].map(n => { const c = list.filter(r => r.rating === n).length;
+      return `<div class="rv-bar"><span>${n}★</span><i><b style="width:${(c / list.length * 100).toFixed(0)}%"></b></i><em>${c}</em></div>`; }).join("");
+    sum.innerHTML = `<div class="rv-avg"><strong>${avg.toFixed(1)}</strong><div class="rv-card__stars">${starsTxt(Math.round(avg))}</div><span>Based on ${list.length} review${list.length > 1 ? "s" : ""}</span></div><div class="rv-bars">${bars}</div><a href="#write" class="btn btn--primary">Write a review</a>`;
+    sum.hidden = false;
+    const prods = [...new Set(list.map(r => r.product_id).filter(id => id && LUMI.find(id)))];
+    if (prods.length > 1) {
+      filt.innerHTML = `<button class="chipf is-active" data-f="">All</button>` + prods.map(id => `<button class="chipf" data-f="${id}">${esc(LUMI.find(id).short || LUMI.find(id).name)}</button>`).join("");
+      filt.hidden = false;
+      filt.onclick = e => { const b = e.target.closest("[data-f]"); if (!b) return;
+        $$(".chipf", filt).forEach(x => x.classList.toggle("is-active", x === b));
+        rvGrid.innerHTML = list.filter(r => !b.dataset.f || r.product_id === b.dataset.f).map(rvCard).join(""); if (window.LUMI_reveal) LUMI_reveal(); };
+    }
+    rvGrid.innerHTML = list.map(rvCard).join(""); if (window.LUMI_reveal) LUMI_reveal();
+  });
+  const rf = $("#reviewForm");
+  if (rf) {
+    const sel = rf.product; LUMI.all.forEach(p => sel.insertAdjacentHTML("beforeend", `<option value="${p.id}">${esc(p.name)}</option>`));
+    const pre = qs.get("product"); if (pre && LUMI.find(pre)) sel.value = pre;
+    const stars = $$("#starsIn button");
+    const setStars = v => { rf.rating.value = v; stars.forEach(b => b.classList.toggle("is-on", +b.dataset.v <= v)); };
+    stars.forEach(b => { b.onclick = () => setStars(+b.dataset.v); }); setStars(5);
+    rf.message.addEventListener("input", () => $("#rvCount").textContent = rf.message.value.length);
+    rf.addEventListener("submit", async e => {
+      e.preventDefault();
+      const out = $("#rvMsgOut"), btn = $("button[type=submit]", rf);
+      $$(".field", rf).forEach(f => f.classList.remove("is-bad"));
+      if (rf.website.value) return;
+      const name = rf.name.value.trim(), message = rf.message.value.trim();
+      if (!name) { rf.name.closest(".field").classList.add("is-bad"); rf.name.focus(); out.textContent = "Please add your first name."; return; }
+      if (message.length < 10) { rf.message.closest(".field").classList.add("is-bad"); rf.message.focus(); out.textContent = "Please write at least a short sentence (10 characters)."; return; }
+      btn.disabled = true; btn.textContent = "Sending…"; out.textContent = "";
+      const ok = await LUMI.saveReview({ name, place: rf.place.value.trim(), product_id: sel.value || null, rating: +rf.rating.value, message });
+      btn.disabled = false; btn.textContent = "Submit review";
+      if (!ok) { out.textContent = "Sorry, we couldn't send your review. Please try again or message us on Facebook."; return; }
+      rf.reset(); setStars(5); $("#rvCount").textContent = "0";
+      out.innerHTML = "<strong>Thank you! 💗</strong> Your review was sent. It will appear here once we've checked it.";
+    });
+  }
+
   /* ---------- Keep fixed sections in sync with the admin panel ---------- */
   const shown = LUMI.all;
   $$("[data-price-of]").forEach(el => {

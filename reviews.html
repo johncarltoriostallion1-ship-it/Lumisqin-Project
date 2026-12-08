@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reviews | Keit's LUMISQIN Beauty and Wellness</title>
+<meta name="description" content="Real reviews from Keit&#39;s LUMISQIN customers — and a place to share your own glow story.">
+<meta name="theme-color" content="#0f4535">
+<meta property="og:title" content="Keit's LUMISQIN Beauty and Wellness">
+<meta property="og:description" content="Look Good • Feel Good • Live Healthy. Skincare and wellness essentials from ₱149.">
+<meta property="og:image" content="assets/bundle-ultimate-glow-slim.jpg">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="reviews">
+<main>
+<section class="phero"><div class="container">
+  <nav class="crumbs"><a href="index.html">Home</a><span>/</span><span>Reviews</span></nav>
+  <h1>Real stories, <span class="hl">real glow.</span></h1><p>Honest words from the women who made LUMISQIN part of their routine.</p></div></section>
+
+<section class="section"><div class="container">
+  <div class="rv-summary reveal" id="rvSummary" hidden></div>
+  <div class="rv-filters" id="rvFilters" hidden></div>
+  <div class="rv-grid" id="rvGrid"></div>
+  <div class="rv-empty reveal" id="rvEmpty" hidden>
+    <div class="rv-empty__stars" aria-hidden="true">★★★★★</div>
+    <h2>Be the first to share your glow.</h2>
+    <p>Tried LUMISQIN? Tell us how it went. Your review helps other women find the right routine.</p>
+    <a href="#write" class="btn btn--primary">Write a review</a>
+  </div>
+</div></section>
+
+<section class="section section--mint" id="write"><div class="container rv-write">
+  <div class="rv-write__copy reveal">
+    <p class="eyebrow">Share your experience</p>
+    <h2 class="section__title">How's your glow going?</h2>
+    <p class="section__lead">We read every review. Once we check it, it will appear on this page.</p>
+    <ul class="rv-points"><li>Takes less than a minute</li><li>Your mobile number and address are never shown</li><li>Only your first name and city appear</li></ul>
+  </div>
+  <form class="panel rv-form reveal" id="reviewForm" novalidate>
+    <div class="field"><label>Your rating *</label>
+      <div class="stars-in" id="starsIn" role="radiogroup" aria-label="Rating">
+        <button type="button" data-v="1" aria-label="1 star">★</button><button type="button" data-v="2" aria-label="2 stars">★</button><button type="button" data-v="3" aria-label="3 stars">★</button><button type="button" data-v="4" aria-label="4 stars">★</button><button type="button" data-v="5" aria-label="5 stars">★</button>
+      </div><input type="hidden" name="rating" value="5"></div>
+    <div class="rv-form__row">
+      <div class="field"><label for="rvName">First name *</label><input id="rvName" name="name" maxlength="40" placeholder="e.g. Ana" autocomplete="given-name"></div>
+      <div class="field"><label for="rvPlace">City <small>(optional)</small></label><input id="rvPlace" name="place" maxlength="40" placeholder="e.g. Calamba"></div>
+    </div>
+    <div class="field"><label for="rvProduct">Product</label><select id="rvProduct" name="product"><option value="">General / my LUMISQIN experience</option></select></div>
+    <div class="field"><label for="rvMsg">Your review *</label><textarea id="rvMsg" name="message" maxlength="600" placeholder="What did you love? How did your skin feel?"></textarea><small class="rv-count"><span id="rvCount">0</span>/600</small></div>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <button class="btn btn--primary btn--block" type="submit">Submit review</button>
+    <p class="rv-msg" id="rvMsgOut" role="status"></p>
+  </form>
+</div></section>
+</main>
+<script src="js/data.js"></script>
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/main.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

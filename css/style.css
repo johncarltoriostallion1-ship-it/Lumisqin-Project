@@ -1109,3 +1109,50 @@ section[id]{scroll-margin-top:140px}
   .swatch{font-size:10.5px;text-align:center}
   .swatch i{width:52px;height:52px}
 }
+
+/* ===== Reviews ===== */
+.rv-summary{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px 36px;box-shadow:var(--shadow-sm);margin-bottom:28px}
+.rv-avg{text-align:center}
+.rv-avg strong{display:block;font-size:52px;line-height:1;font-weight:800;color:var(--emerald)}
+.rv-avg span{display:block;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.rv-bars{display:grid;gap:8px;max-width:420px}
+.rv-bar{display:grid;grid-template-columns:30px 1fr 28px;gap:10px;align-items:center;font-size:12.5px;font-weight:600;color:var(--emerald)}
+.rv-bar i{height:8px;border-radius:99px;background:#f6e3ea;overflow:hidden}
+.rv-bar b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pink),#e86f97)}
+.rv-bar em{font-style:normal;color:var(--muted);text-align:right}
+.rv-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.rv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.rv-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:14px}
+.rv-card.is-featured{border-color:var(--pink-soft);box-shadow:0 14px 40px rgba(226,69,124,.12)}
+.rv-card__stars{color:#e2a13a;letter-spacing:3px;font-size:16px}
+.rv-card__msg{font-size:15px;line-height:1.7;color:var(--ink)}
+.rv-card__foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line)}
+.rv-card__av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--pink),var(--green));flex:none}
+.rv-card__foot strong{display:block;font-size:14px;color:var(--emerald)}
+.rv-card__foot small{display:block;font-size:12px;color:var(--muted)}
+.rv-card__prod{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--pink);background:#fde8ef;border-radius:99px;padding:6px 12px}
+.rv-empty{text-align:center;max-width:560px;margin:0 auto;padding:46px 30px;background:#fff;border:1px dashed var(--pink-soft);border-radius:28px}
+.rv-empty__stars{color:#e2a13a;font-size:26px;letter-spacing:6px;margin-bottom:12px}
+.rv-empty h2{font-size:clamp(22px,3vw,30px);color:var(--emerald);margin-bottom:10px}
+.rv-empty p{color:var(--muted);margin-bottom:22px}
+.rv-write{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:start}
+.rv-points{list-style:none;padding:0;margin-top:22px;display:grid;gap:12px}
+.rv-points li{position:relative;padding-left:30px;font-size:14.5px;color:var(--ink)}
+.rv-points li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.rv-form__row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stars-in{display:flex;gap:6px}
+.stars-in button{font-size:32px;line-height:1;color:#e6dbe0;background:none;border:0;padding:2px;cursor:pointer;transition:transform .15s,color .15s}
+.stars-in button.is-on{color:#e2a13a}
+.stars-in button:hover{transform:scale(1.12)}
+.rv-count{align-self:flex-end;font-size:11.5px;color:var(--muted)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.rv-msg{margin-top:14px;font-size:14px;color:var(--emerald);text-align:center;min-height:1em}
+@media (max-width:1000px){.rv-grid{grid-template-columns:repeat(2,1fr)}.rv-write{grid-template-columns:1fr;gap:28px}}
+@media (max-width:640px){
+  .rv-grid{grid-template-columns:1fr}
+  .rv-summary{grid-template-columns:1fr;gap:20px;padding:24px;text-align:center}
+  .rv-bars{margin:0 auto;width:100%}
+  .rv-form__row{grid-template-columns:1fr;gap:0}
+  .rv-card{padding:22px}
+}
+.rv-summary[hidden],.rv-filters[hidden],.rv-empty[hidden],#reviews[hidden]{display:none!important}

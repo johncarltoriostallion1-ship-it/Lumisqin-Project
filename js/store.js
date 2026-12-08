@@ -73,6 +73,20 @@
   };
 
   /* Save an order to the admin panel. Resolves true/false, never throws. */
+  LUMI.getReviews = async function () {
+    if (!DB.url) return [];
+    try {
+      const r = await fetch(DB.url + "/rest/v1/reviews?select=id,name,place,product_id,rating,message,featured,created_at&status=eq.approved&order=featured.desc,created_at.desc&limit=200", { headers: H });
+      return r.ok ? await r.json() : [];
+    } catch (e) { return []; }
+  };
+  LUMI.saveReview = async function (row) {
+    if (!DB.url) return false;
+    try {
+      const r = await fetch(DB.url + "/rest/v1/reviews", { method: "POST", headers: Object.assign({ "Content-Type": "application/json", Prefer: "return=minimal" }, H), body: JSON.stringify(row) });
+      return r.ok;
+    } catch (e) { return false; }
+  };
   LUMI.saveOrder = function (order) {
     if (!ok) return Promise.resolve(false);
     return fetch(DB.url + "/rest/v1/orders", {

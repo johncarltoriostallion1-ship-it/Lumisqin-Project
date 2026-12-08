@@ -35,7 +35,7 @@ LUMI.ready.then(function () {
     ["shop", "shop.html", "Shop", true],
     ["bundles", "bundles.html", "Bundles & Sets"],
     ["about", "about.html", "Our Story"],
-    ["faq", "index.html#faq", "FAQ"],
+    ["reviews", "reviews.html", "Reviews"],
     ["order", "order.html", "How to Order"]
   ];
   const mega = `<div class="mega"><div class="container mega__inner">
@@ -123,7 +123,7 @@ LUMI.ready.then(function () {
         ${LUMI.bundles.slice(0, 5).map(b => `<li><a href="product.html#id=${b.id}">${b.short}</a></li>`).join("")}
       </ul></div>
       <div><h4>Help</h4><ul class="links">
-        <li><a href="about.html">Our Story</a></li><li><a href="order.html#how-to-order">How to Order</a></li><li><a href="order.html#order-form">Order Form</a></li>
+        <li><a href="about.html">Our Story</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="order.html#how-to-order">How to Order</a></li><li><a href="order.html#order-form">Order Form</a></li>
         <li><a href="index.html#faq">FAQs</a></li><li><a href="order.html">Contact Us</a></li>
       </ul></div>
     </div>
