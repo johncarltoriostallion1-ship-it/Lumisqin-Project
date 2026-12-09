@@ -70,7 +70,7 @@ LUMI.ready.then(function () {
     // options: single product + bundles that include it
     const opts = isB ? [p] : [p, ...LUMI.bundles.filter(b => b.contains.some(c => c[0] === p.id)).sort((a, b) => a.price - b.price).slice(0, 3)];
     const bestSave = Math.max(...opts.map(o => o.srp - o.price));
-    const chips = isB ? ["Save " + peso(p.srp - p.price), p.contains.reduce((a, c) => a + c[1], 0) + " items", "Cash on delivery"]
+    const chips = isB ? ["Save " + peso(p.srp - p.price), p.contains.reduce((a, c) => a + c[1], 0) + " items", "Nationwide shipping"]
                       : p.tags.split(" · ").slice(0, 4);
 
     const optHTML = opts.map((o, i) => {
@@ -89,7 +89,7 @@ LUMI.ready.then(function () {
     const sizeRow = isB ? "" : `<div class="pdx__step"><div class="pdx__label"><span>1</span>${p.cat === "wellness" ? "Blend" : "Size"}</div>
         <div class="fixedopt"><span class="opt__radio is-on"></span><strong>${p.short}</strong><small>${p.tags.split(" · ")[0]} · ${p.size}</small></div></div>`;
 
-    const specs = isB ? [[String(p.contains.reduce((a, c) => a + c[1], 0)), "Items"], [peso(p.srp - p.price), "You save"], ["COD", "Available"], ["Gift", "Ready"]] : p.specs;
+    const specs = isB ? [[String(p.contains.reduce((a, c) => a + c[1], 0)), "Items"], [peso(p.srp - p.price), "You save"], ["GCash", "Payment"], ["Gift", "Ready"]] : p.specs;
     pd.innerHTML = `
       <div class="pdx__gallery">
         <div class="pdx__thumbs">${imgs.map((s, i) => `<button class="${i ? "" : "is-active"}" data-i="${i}" aria-label="View image ${i + 1}"><img src="${s}" alt=""></button>`).join("")}</div>
@@ -119,11 +119,11 @@ LUMI.ready.then(function () {
           <div class="qty buybar__qty"><button id="qMinus" aria-label="Less">−</button><span id="qVal">1</span><button id="qPlus" aria-label="More">+</button></div>
           <button class="btn btn--primary buybar__btn" id="pdAdd">${I.bag} Add to Bag · <span id="pdTotal">${peso(p.price)}</span></button>
         </div>
-        <div class="pdx__trust"><span>COD available</span><span>Nationwide shipping</span><span>GCash &amp; bank transfer</span></div>
+        <div class="pdx__trust"><span>Nationwide shipping</span><span>GCash</span><span>Bank transfer</span></div>
 
         <div class="tabs tabs--quiet">
           ${!isB ? `<details><summary>How to use</summary><div>${p.how}</div></details>` : `<details><summary>About this set</summary><div>${p.desc}</div></details>`}
-          <details><summary>Shipping &amp; payment</summary><div>We ship nationwide. Pay by Cash on Delivery, GCash or bank transfer. After you order, we'll message you to confirm your total and shipping fee.</div></details>
+          <details><summary>Shipping &amp; payment</summary><div>We ship nationwide. Pay by GCash or bank transfer. After you order, we'll message you to confirm your total and shipping fee.</div></details>
           ${p.note ? `<details><summary>Reminder</summary><div>${p.note}</div></details>` : ""}
         </div>
       </div>`;

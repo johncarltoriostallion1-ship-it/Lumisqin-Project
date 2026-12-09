@@ -50,7 +50,7 @@ LUMI.ready.then(function () {
 
   const top = document.createElement("div");
   top.innerHTML = `
-  <div class="announce">${LUMI.announce ? LUMI.announce.replace(/[<>]/g, "") : '<b>Introductory prices</b> on all LUMISQIN favorites until Jan 31, 2027 · Cash on delivery nationwide'}</div>
+  <div class="announce">${LUMI.announce ? LUMI.announce.replace(/[<>]/g, "") : '<b>Introductory prices</b> on all LUMISQIN favorites until Jan 31, 2027 · Nationwide shipping'}</div>
   <header class="header" id="header">
     <div class="container header__row">
       <div class="header__left">
@@ -128,7 +128,7 @@ LUMI.ready.then(function () {
       </ul></div>
     </div>
     <div class="footer__mid"><div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px"><span class="lbl">We Accept</span>
-      <div class="paytags"><span>Cash on Delivery</span><span>GCash</span><span>Bank Transfer</span></div></div>
+      <div class="paytags"><span>GCash</span><span>Bank Transfer</span></div></div>
       <span style="font-size:13px">Illuminate Your Natural Beauty</span></div>
     <div class="footer__bottom"><span>© ${new Date().getFullYear()} Keit's LUMISQIN Beauty and Wellness. All rights reserved.</span><span>Designed &amp; developed by Stallion Graphics &amp; Web Designs</span></div>
   </div>`;

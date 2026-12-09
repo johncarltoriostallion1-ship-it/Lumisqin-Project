@@ -25,7 +25,7 @@
           how: d.how || o.how || "", hidden: !d.visible
         });
         if (Array.isArray(d.specs) && d.specs.length) o.specs = d.specs.map(x => [String(x.value || x[0] || ""), String(x.label || x[1] || "")]);
-        if (!o.specs || !o.specs.length) o.specs = [[o.size || "—", "Size"], ["AM + PM", "Use"], ["COD", "Available"], ["PH", "Nationwide"]];
+        if (!o.specs || !o.specs.length) o.specs = [[o.size || "—", "Size"], ["AM + PM", "Use"], ["GCash", "Payment"], ["PH", "Nationwide"]];
         if (d.cat === "bundle") o.contains = (Array.isArray(d.contains) && d.contains.length ? d.contains.map(c => [c.id, c.qty || 1]) : (o.contains || []));
         return o;
       });
