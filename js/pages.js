@@ -207,6 +207,32 @@ LUMI.ready.then(function () {
     const mark = (el, bad) => { el.closest(".field")?.classList.toggle("is-bad", bad); };
     $$("input,textarea", form).forEach(el => el.addEventListener("input", () => mark(el, false)));
 
+    const G = LUMI.gcash || {};
+    const gcashHTML = (withSteps, ref, total) => `
+      <div class="gpay__card">
+        <div class="gpay__brand"><span class="gpay__logo">G</span>GCash</div>
+        <img class="gpay__qr" src="${esc(G.qr)}" alt="LUMISQIN GCash QR code" width="292" height="401">
+        <div class="gpay__info">
+          <div><span>Account name</span><b>${esc(G.name || "")}</b></div>
+          <div><span>GCash number</span><b>${esc(G.number || "")}</b></div>
+          ${total ? `<div><span>Items total</span><b>${total} <small>+ shipping fee</small></b></div>` : ""}
+        </div>
+      </div>
+      <div class="gpay__btns">
+        <a class="btn btn--ghost btn--sm" href="${esc(G.qr)}" download="LUMISQIN-GCash-QR.png">Save QR</a>
+        <button type="button" class="btn btn--ghost btn--sm" data-copy="${esc((G.number || "").replace(/\D/g, ""))}">Copy number</button>
+      </div>
+      ${withSteps ? `<ol class="gpay__steps">
+        <li>Wait for our text or message confirming your <b>total + shipping fee</b>.</li>
+        <li>Open GCash, tap <b>QR</b> and scan this code (or upload the saved QR), or send to the number above.</li>
+        <li>Send the payment screenshot to our <a href="${esc(C.messenger)}" target="_blank" rel="noopener">Facebook page</a> with your reference${ref ? ` <b>${esc(ref)}</b>` : ""}.</li>
+      </ol>` : ""}`;
+    $$("[data-gcash]").forEach(el => el.innerHTML = gcashHTML(false));
+    document.addEventListener("click", async e => {
+      const b = e.target.closest("[data-copy]"); if (!b) return;
+      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied ✓"; setTimeout(() => b.textContent = "Copy number", 1800); } catch (err) {}
+    });
+
     const ref = () => { const d = new Date(); const p = n => String(n).padStart(2, "0");
       return `LMQ-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`; };
 
@@ -234,13 +260,20 @@ LUMI.ready.then(function () {
         const dbSave = LUMI.saveOrder({ ref: r, name: v("name"), phone: v("phone"), contact: v("contact"), facebook: v("facebook") || null,
           email: v("email") || null, address, landmark: v("landmark") || null, payment: v("payment"), notes: v("notes") || null,
           items: ls.map(x => ({ id: x.p.id, qty: x.q })) });
-        const mail = fetch("https://formsubmit.co/ajax/" + C.email, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) })
-          .then(async res => { const j = await res.json().catch(() => ({})); return res.ok && String(j.success) !== "false"; }).catch(() => false);
+        const withTimeout = (p, ms) => Promise.race([p, new Promise(res => setTimeout(() => res(false), ms))]);
+        const viaFormSubmit = () => withTimeout(fetch("https://formsubmit.co/ajax/" + C.email, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) })
+          .then(async res => { const j = await res.json().catch(() => ({})); return res.ok && String(j.success) !== "false"; }).catch(() => false), 12000);
+        const viaWeb3 = () => withTimeout(fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(Object.assign({ access_key: LUMI.web3key, subject: payload._subject, from_name: "LUMISQIN Website" }, payload, { _subject: undefined, _template: undefined, _captcha: undefined, _replyto: undefined }, v("email") ? { replyto: v("email") } : {})) })
+          .then(async res => { const j = await res.json().catch(() => ({})); return res.ok && j.success === true; }).catch(() => false), 12000);
+        const mail = LUMI.web3key ? viaWeb3().then(ok => ok || viaFormSubmit()) : viaFormSubmit();
         const [savedDb, sentMail] = await Promise.all([dbSave, mail]);
         if (!savedDb && !sentMail) throw 0;
         status.className = "status";
         $("#doneRef").textContent = r;
         $("#doneText").innerHTML = `Thank you, <b>${esc(v("name").split(" ")[0])}</b>! We'll contact you via <b>${esc(v("contact"))}</b> at <b>${esc(v("phone"))}</b> to confirm your total and delivery. Please keep your order reference.`;
+        const gBox = $("#doneGcash");
+        if (gBox) { const isG = v("payment") === "GCash"; gBox.hidden = !isG; gBox.innerHTML = isG ? `<h4>Pay via GCash</h4>` + gcashHTML(true, r, peso(t.sub)) : ""; }
         $("#orderDone").classList.add("open"); $("#toast") && $("#toast").classList.remove("show");
         LumiBag.clear(); form.reset(); try { localStorage.removeItem(KEY); } catch (e) {}
       } catch (err) {

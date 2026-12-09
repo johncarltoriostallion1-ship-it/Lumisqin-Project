@@ -140,6 +140,28 @@
         <button class="btn btn--pink" type="submit">Save contacts</button>
         <p class="msg" id="contactMsg" role="status"></p>
       </form>
+
+      <header class="head" style="margin-top:34px">
+        <div><h2>GCash payment</h2><p>Shown on the Order page and after a customer orders with GCash.</p></div>
+      </header>
+      <form class="card promo gform" id="gcashForm" novalidate>
+        <div class="gform__qr">
+          <img id="gQrPrev" alt="GCash QR preview">
+          <label class="btn btn--ghost btn--sm upl">Replace QR<input type="file" id="gQrFile" accept="image/jpeg,image/png,image/webp" hidden></label>
+          <small>Screenshot from GCash app → QR → Receive → Save QR.</small>
+        </div>
+        <div class="gform__fields">
+          <label>Account name
+            <input name="gcash_name" maxlength="60" placeholder="e.g. KA******E J* A.">
+            <small>Write it the way GCash shows it, so customers know they're paying the right account.</small>
+          </label>
+          <label>GCash number
+            <input name="gcash_number" inputmode="tel" placeholder="0998-543-1942">
+          </label>
+          <button class="btn btn--pink" type="submit">Save GCash details</button>
+          <p class="msg" id="gcashMsg" role="status"></p>
+        </div>
+      </form>
     </section>
   </main>
 </div>

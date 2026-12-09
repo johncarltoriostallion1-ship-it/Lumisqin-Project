@@ -33,7 +33,7 @@
     }
     $("#who").textContent = data.session.user.email;
     $("#login").hidden = true; $("#app").hidden = false;
-    loadOrders(); loadProducts(); loadReviews(); loadPromo(); loadContacts();
+    loadOrders(); loadProducts(); loadReviews(); loadPromo(); loadContacts(); loadGcash();
   }
   function showLogin(msg) { $("#app").hidden = true; $("#login").hidden = false; $("#loginMsg").textContent = msg || ""; }
 
@@ -510,6 +510,35 @@
       if (error) { $("#contactMsg").textContent = ""; return toast("Couldn't save contacts.", true); }
     }
     $("#contactMsg").textContent = "Saved ✓ — live on the website now."; toast("Contacts saved");
+  });
+
+  /* ---------------- GCash ---------------- */
+  const gf = $("#gcashForm"); let gQr = "", gNewFile = null;
+  async function loadGcash() {
+    const { data } = await sb.from("settings").select("key,value").in("key", ["gcash_qr", "gcash_name", "gcash_number"]);
+    const m = Object.fromEntries((data || []).map(s => [s.key, s.value]));
+    gQr = m.gcash_qr || "assets/gcash-qr.png"; $("#gQrPrev").src = gQr;
+    gf.gcash_name.value = m.gcash_name || ""; gf.gcash_number.value = m.gcash_number || "";
+  }
+  $("#gQrFile").onchange = e => { const f = e.target.files[0]; if (!f) return;
+    if (f.size > 8 * 1024 * 1024) return toast("That image is too big (max 8 MB).", true);
+    gNewFile = f; $("#gQrPrev").src = URL.createObjectURL(f); $("#gcashMsg").textContent = "New QR selected. Click Save to put it on the website."; };
+  gf.addEventListener("submit", async e => {
+    e.preventDefault();
+    const name = gf.gcash_name.value.trim(), num = gf.gcash_number.value.trim();
+    if (!name) { gf.gcash_name.focus(); return $("#gcashMsg").textContent = "Please add the account name."; }
+    if (!/^(\+?63|0)9\d{2}[\s-]?\d{3}[\s-]?\d{4}$/.test(num)) { gf.gcash_number.focus(); return $("#gcashMsg").textContent = "Enter a valid GCash number, e.g. 0998-543-1942."; }
+    const btn = $("button[type=submit]", gf); btn.disabled = true; $("#gcashMsg").textContent = "Saving…";
+    try {
+      let qr = gQr;
+      if (gNewFile) { qr = await upload(gNewFile, "gcash-qr"); const old = storagePath(gQr); if (old) await sb.storage.from("product-images").remove([old]); }
+      for (const [key, value] of [["gcash_qr", qr], ["gcash_name", name], ["gcash_number", num]]) {
+        const { error } = await sb.from("settings").update({ value, updated_at: new Date().toISOString() }).eq("key", key);
+        if (error) throw error;
+      }
+      gQr = qr; gNewFile = null; $("#gcashMsg").textContent = "Saved ✓ — live on the website now."; toast("GCash details saved");
+    } catch (err) { $("#gcashMsg").textContent = "Couldn't save. " + (err.message || ""); }
+    btn.disabled = false;
   });
 
   boot();

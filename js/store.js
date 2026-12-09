@@ -49,6 +49,10 @@
       }
       if (s.key === "email" && /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(v)) { LUMI.contactOld = LUMI.contactOld || Object.assign({}, C); C.email = v; }
       if (s.key === "facebook" && /^https:\/\/(www\.|m\.)?facebook\.com\/[^\s"<>]+$/i.test(v)) { LUMI.contactOld = LUMI.contactOld || Object.assign({}, C); C.facebook = v; }
+      if (s.key === "gcash_qr" && (/^assets\/[\w.\/-]+$/.test(v) || v.startsWith(DB.url + "/storage/v1/object/public/"))) LUMI.gcash.qr = v;
+      if (s.key === "gcash_name" && v && v.length <= 60) LUMI.gcash.name = v;
+      if (s.key === "gcash_number" && /^(\+?63|0)9\d{2}[\s-]?\d{3}[\s-]?\d{4}$/.test(v)) LUMI.gcash.number = v;
+      if (s.key === "web3forms_key" && /^[0-9a-f-]{30,40}$/i.test(v)) LUMI.web3key = v;
       if (s.key === "messenger" && /^https:\/\/(m\.me|www\.messenger\.com)\/[^\s"<>]+$/i.test(v)) { LUMI.contactOld = LUMI.contactOld || Object.assign({}, C); C.messenger = v; }
     });
   }

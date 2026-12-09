@@ -234,3 +234,11 @@ svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-l
 .rvrow__btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
 .rvrow__btns .danger{margin-left:auto;color:#c0392b;font-size:12.5px}
 .pform label.check{display:flex;align-items:center;gap:10px;font-weight:600}
+
+/* GCash settings */
+.gform{display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:start}
+.gform__qr{display:grid;gap:10px;justify-items:center;text-align:center}
+.gform__qr img{width:100%;max-width:220px;border-radius:14px;border:1px solid var(--line);background:#fff}
+.gform__qr small{font-size:11.5px;color:var(--muted)}
+.gform__fields{display:grid;gap:16px}
+@media (max-width:760px){.gform{grid-template-columns:1fr}}

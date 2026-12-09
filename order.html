@@ -84,7 +84,7 @@
             <input type="radio" name="payment" id="p1" value="Cash on Delivery" checked>
             <label for="p1"><b>Cash on Delivery</b><span>Pay the rider when your order arrives.</span></label>
             <input type="radio" name="payment" id="p2" value="GCash">
-            <label for="p2"><b>GCash</b><span>We'll send our GCash details after confirming.</span></label>
+            <label for="p2"><b>GCash</b><span>Scan our GCash QR. It appears after you send your order.</span></label>
             <input type="radio" name="payment" id="p3" value="Bank Transfer">
             <label for="p3"><b>Bank Transfer</b><span>We'll send our bank details after confirming.</span></label>
           </div>
@@ -102,6 +102,11 @@
           <h3><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>Your order</h3>
           <div id="orderBox"></div>
           <div class="quickadd" id="quickAdd"></div>
+        </div>
+        <div class="panel gpay-panel" id="gcash">
+          <h3 class="gpay-panel__title">Pay via GCash</h3>
+          <p class="gpay-panel__sub">After we confirm your total and shipping fee, pay using this QR.</p>
+          <div class="gpay" data-gcash></div>
         </div>
         <div class="contact-cards">
           <a class="ccard ccard--fb" href="https://m.me/61596970002006" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.2 7.1V22l3-1.6c1.2.3 2.4.5 3.8.5 5.6 0 10-4.1 10-9.6S17.6 2 12 2zm1 12.9-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.4 5.8z"/></svg></span><span><small>Fastest reply</small><strong>Message us on Facebook</strong></span></a>
@@ -122,6 +127,7 @@
     <h3 id="doneTitle">Order received!</h3>
     <p id="doneText"></p>
     <div class="omodal__ref">Order reference<strong id="doneRef"></strong></div>
+    <div class="gpay gpay--modal" id="doneGcash" hidden></div>
     <div class="omodal__ctas"><a href="https://m.me/61596970002006" target="_blank" rel="noopener" class="btn btn--primary btn--sm">Message us on Facebook</a><a href="index.html" class="btn btn--ghost btn--sm">Back to Home</a></div>
   </div>
 </div>

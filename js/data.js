@@ -11,6 +11,7 @@ const LUMI = {
     facebook: "https://www.facebook.com/profile.php?id=61596970002006",
     messenger: "https://m.me/61596970002006"
   },
+  gcash: { qr: "assets/gcash-qr.png", name: "KA******E J* A.", number: "0998-543-1942" },
   promoEnds: "2027-01-31T23:59:59+08:00",
 
   products: [
